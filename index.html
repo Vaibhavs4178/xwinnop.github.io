@@ -1,0 +1,456 @@
+<index html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday, Priyanshi! 🎉</title>
+<style>
+  :root{
+    --bg:#fff7fb; --accent:#ff79b0; --accent-2:#ffd166; --soft:#fff;
+    --text:#222;
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body{background:linear-gradient(180deg,#fff7fb 0%, #f0f7ff 100%);display:flex;align-items:center;justify-content:center;padding:28px;color:var(--text);}
+  .stage{width:920px;max-width:96vw;min-height:560px;background:linear-gradient(180deg,#ffffff, #fff0f9);box-shadow:0 18px 50px rgba(80,30,80,0.08);border-radius:20px;position:relative;overflow:hidden;padding:28px;display:flex;align-items:center;justify-content:center;}
+  .top-decor{position:absolute;left:18px;top:12px;font-size:18px;color:#aa7aa9;opacity:.95}
+
+  /* floating emoji strip (visible on all pages) */
+  .emoji-strip{position:absolute;left:50%;transform:translateX(-50%);top:8px;display:flex;gap:10px;z-index:60}
+  .emoji-bubble{font-size:20px;animation:rise 4s linear infinite;opacity:0.95}
+  .emoji-bubble:nth-child(2){animation-delay:.6s}
+  .emoji-bubble:nth-child(3){animation-delay:1.2s}
+  .emoji-bubble:nth-child(4){animation-delay:1.9s}
+  @keyframes rise{0%{transform:translateY(0) scale(1);opacity:1}50%{transform:translateY(-8px) scale(1.06);opacity:.95}100%{transform:translateY(0) scale(1);opacity:1}}
+
+  /* pages */
+  .page{position:absolute;inset:28px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:all .6s cubic-bezier(.2,.9,.3,.98);backdrop-filter: blur(0.2px);}
+  .hidden{opacity:0;pointer-events:none;transform:scale(.98) translateY(20px)}
+
+  /* Envelope (embalom) */
+  .envelope-wrap{width:520px;max-width:86%;height:360px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+  .envelope{width:100%;height:100%;background:linear-gradient(180deg,#fff,#ffeef6);border-radius:12px;box-shadow:0 12px 30px rgba(100,20,60,0.07);position:relative;overflow:visible;border:2px solid rgba(255,121,176,0.08);display:flex;align-items:center;justify-content:center;}
+  .flap{position:absolute;top:-16px;left:0;right:0;margin:auto;width:calc(100% - 18px);height:160px;border-radius:12px 12px 60% 60%;background:linear-gradient(180deg,#ffeff7 0,#ffdff0 100%);transform-origin:50% 85%;transition:transform .8s cubic-bezier(.2,.9,.3,.98), top .8s;box-shadow:inset 0 -6px 18px rgba(255,255,255,0.6)}
+  .flap.open{transform:rotateX(180deg) translateY(-14px);top:-66px}
+  .stamp{position:absolute;right:18px;top:24px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:linear-gradient(180deg,#ffd9ea,#ffb6d6);box-shadow:0 6px 18px rgba(230,40,120,.08);font-size:22px}
+  .greeting{position:absolute;left:18px;top:28px;font-weight:800;color:#db3d7a;font-size:20px}
+  .open-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:13px;background:rgba(255,255,255,0.85);padding:8px 12px;border-radius:999px;color:#b23b74;box-shadow:0 6px 20px rgba(160,50,110,0.06)}
+  .embalm-pattern{position:absolute;left:0;right:0;top:0;bottom:0;background-image:radial-gradient(circle at 20% 10%,rgba(255,105,160,0.03) 0 12%, transparent 12%), radial-gradient(circle at 80% 90%,rgba(255,200,120,0.03) 0 12%, transparent 12%);}
+
+  /* center text on envelope (only shown on page1 when greetPanel hidden) */
+  .envelope-center{position:relative;z-index:6;font-size:34px;font-weight:900;color:#c73a78;pointer-events:none;user-select:none;transition:opacity .28s}
+  .envelope-center.hidden{opacity:0;pointer-events:none}
+
+  /* greeting reveal */
+  .greet-panel{position:absolute;inset:34px;border-radius:12px;background:linear-gradient(180deg,#fffefd,#fff5fb);box-shadow:0 10px 30px rgba(60,20,60,0.04);padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;transform:translateY(8px);opacity:0;pointer-events:none;transition:all .45s ease}
+  .greet-panel.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .greet-title{font-size:22px;font-weight:900;color:#b8276a;display:flex;align-items:center;gap:10px;z-index:20;margin-bottom:6px}
+
+  /* cake - small; placed lower so it doesn't overlap the title */
+  .cake-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;margin-top:8px;z-index:5}
+  .cake{width:110px;height:88px;position:relative;display:flex;align-items:center;justify-content:center}
+  .cake-base{width:92px;height:44px;border-radius:10px;background:linear-gradient(180deg,#ffd6e6,#ff9fc7);box-shadow:0 8px 20px rgba(200,60,120,0.08);position:relative;display:flex;align-items:center;justify-content:center}
+  .frosting{position:absolute;top:-12px;width:104px;height:26px;border-radius:40px 40px 10px 10px;background:linear-gradient(180deg,#fff,#ffe7f0);box-shadow:inset 0 -6px 12px rgba(255,200,230,0.6)}
+  /* reduced top to avoid reaching title */
+  .candles{position:absolute;top:-22px;display:flex;gap:6px;align-items:flex-end;justify-content:center}
+  .candle{width:7px;height:20px;border-radius:3px;position:relative;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.06)}
+  .candle.c1{background:#ff9fc7}
+  .candle.c2{background:#ffd166}
+  .candle.c3{background:#9be7ff}
+  .flame{position:absolute;top:-8px;left:50%;transform:translateX(-50%) scale(.95);width:7px;height:10px;border-radius:50% 50% 40% 40%;background:linear-gradient(180deg,#ffd166,#ff8a3c);filter:drop-shadow(0 4px 6px rgba(255,120,100,0.12));animation:flame 900ms infinite}
+  @keyframes flame{0%{transform:translateX(-50%) scale(.95) translateY(0)}50%{transform:translateX(-50%) scale(1.08) translateY(-2px)}100%{transform:translateX(-50%) scale(.95) translateY(0)}}
+  .cake-shadow{position:absolute;bottom:-10px;width:120px;height:12px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,0.12),transparent 40%);filter:blur(6px)}
+  .cake-bounce{animation:float 3.6s ease-in-out infinite}
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+  .click-count{font-size:13px;color:#7a3a63;opacity:.95}
+
+  /* instruction text below cake */
+  .cake-instruction{font-size:14px;color:#6b2f5a;margin-top:6px;text-align:center;z-index:20}
+
+  /* page2 card */
+  .page2-area{display:flex;gap:22px;align-items:flex-start;justify-content:center;padding:18px}
+  .card{background:linear-gradient(180deg,#fff,#fffdfb);border-radius:16px;padding:22px;width:60%;box-shadow:0 12px 40px rgba(40,20,40,0.06);border:1px solid rgba(220,120,170,.06);display:flex;flex-direction:column;gap:12px;position:relative;min-height:320px}
+  .card-body{flex:1}
+  .card-bottom{display:flex;align-items:center;justify-content:center;padding-top:8px}
+  .cute-side{width:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .kawaii{width:160px;height:160px}
+  .balloons{display:flex;gap:8px;align-items:flex-end}
+  .emoji{font-size:28px;display:inline-block;animation:bounce 2s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  #confettiCanvas{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:15}
+  .floaty{position:absolute;right:28px;top:18px;opacity:.95;transform-origin:center;animation:floaty 6s ease-in-out infinite;}
+  @keyframes floaty{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
+
+  /* emoji rain container (covers whole stage) */
+  .emoji-rain{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:40}
+  .emoji-drop{position:absolute;top:-10vh;will-change:transform,opacity;pointer-events:none;display:inline-block;opacity:0}
+  /* falling animation - vertical translate */
+  @keyframes fallFast{0%{transform:translateY(-10vh) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:1}}
+  @keyframes fallSlow{0%{transform:translateY(-10vh) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(-360deg);opacity:1}}
+
+  h1{margin:0 0 6px 0;font-size:28px;color:#ba2f6a}
+  p{margin:0 0 8px 0}
+  .cta{margin-top:12px;display:flex;gap:10px;align-items:center}
+  .play-btn{background:transparent;border:2px dashed rgba(200,50,120,0.12);padding:8px 12px;border-radius:999px;font-weight:700;color:#c83b78;cursor:pointer}
+  footer.note{font-size:12px;color:#8a7086;margin-top:12px}
+
+  /* responsive */
+  @media (max-width:820px){
+    .stage{padding:18px}
+    .page2-area{flex-direction:column}
+    .card{width:100%}
+    .cute-side{width:100%}
+    .envelope-wrap{height:320px}
+    .greet-title{font-size:20px}
+    .envelope-center{font-size:28px}
+  }
+</style>
+</head>
+<body>
+<div class="stage" aria-live="polite">
+  <div class="top-decor">A little surprise from Xwin</div>
+
+  <!-- animated emoji strip across top -->
+  <div class="emoji-strip" aria-hidden="true">
+    <div class="emoji-bubble">🎈</div>
+    <div class="emoji-bubble">🎂</div>
+    <div class="emoji-bubble">🧁</div>
+    <div class="emoji-bubble">✨</div>
+  </div>
+
+  <!-- emoji rain container (applies to whole stage) -->
+  <div id="emojiRain" class="emoji-rain" aria-hidden="true"></div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Page 1: envelope (embalom) -->
+  <div id="page1" class="page">
+    <div class="envelope-wrap" id="envelopeWrap" role="button" aria-pressed="false" tabindex="0" title="Tap or click to open">
+      <div class="envelope embalm" id="envelope" aria-hidden="false">
+        <div class="embalm-pattern"></div>
+        <div class="flap" id="flap" aria-hidden="true"></div>
+        <div class="stamp">🎀</div>
+        <div class="greeting">🎀Tap the envelope to open</div>
+        <div class="open-hint">Tap anywhere on the envelope</div>
+
+        <!-- envelope center text (only visible on page1, hidden after open) -->
+        <div id="envelopeCenter" class="envelope-center">Cuteeee</div>
+
+        <!-- hidden greeting panel revealed after opening -->
+        <div id="greetPanel" class="greet-panel" role="dialog" aria-modal="false" aria-hidden="true">
+          <div class="greet-title">🎀 Happy Birthday, Priyanshi! 🎉</div>
+
+          <!-- cake (click target) - moved lower and candles shortened -->
+          <div class="cake-wrap" id="cakeWrap" aria-live="polite" aria-label="Birthday cake. Click three times to open the message.">
+            <div id="cake" class="cake cake-bounce" role="button" tabindex="0" title="Click the cake 3 times">
+              <div class="frosting"></div>
+              <div class="cake-base"></div>
+              <div class="candles" id="candles">
+                <div class="candle c1"><div class="flame"></div></div>
+                <div class="candle c2"><div class="flame"></div></div>
+                <div class="candle c3"><div class="flame"></div></div>
+              </div>
+              <div class="cake-shadow" aria-hidden="true"></div>
+            </div>
+
+            <!-- instruction moved below the cake so it doesn't get hidden -->
+            <div class="cake-instruction" id="cakeInstruction">Tap the cake 3 times 🎂</div>
+            <div class="click-count" id="clickCount">Cake taps: 0 / 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: full message card (revealed after cake clicks) -->
+  <div id="page2" class="page hidden" aria-hidden="true">
+    <div class="page2-area">
+      <div class="card" role="article">
+        <div class="card-body">
+          <h1>🎂 Happy Birthday, Priyanshi! 🎂</h1>
+          <div style="font-size:15px;color:#6b2f5a;margin-bottom:10px">From Xwin</div>
+          <p style="font-weight:600;color:#444;margin-top:6px">Dear Priyanshi,</p>
+          <p class="letter-content" id="fullMessage" style="white-space:pre-line">
+Okkky Im not good with words but I just wanted to say that Im really glad BGMI matched me with someone as sweet as you From random teammates to a Good Friends.
+
+As you said no friends to celebrate just telling you that you not alone ok so don't be sad on this special day. 
+
+Even if it’s simple Bday I hope you feel a little happiness and everything that makes you happy.
+
+If you’re free later maybe we could play a birthday match together just drop a msg ok😊🎮
+
+Enjoy Priyanshi Enjoy 😊😊😊😊
+          </p>
+        </div>
+
+        <!-- bottom cake: positioned at bottom of card -->
+        <div class="card-bottom" aria-hidden="false">
+          <!-- small cake element at bottom -->
+          <div class="cake" aria-hidden="false" style="width:96px;height:76px">
+            <div class="frosting" style="width:92px;height:24px;top:-12px;border-radius:30px 30px 8px 8px"></div>
+            <div class="cake-base" style="width:84px;height:36px;border-radius:8px"></div>
+            <div class="candles" style="top:-20px">
+              <div class="candle c1" style="width:6px;height:18px"><div class="flame" style="width:6px;height:8px;top:-6px"></div></div>
+              <div class="candle c2" style="width:6px;height:18px"><div class="flame" style="width:6px;height:8px;top:-6px"></div></div>
+              <div class="candle c3" style="width:6px;height:18px"><div class="flame" style="width:6px;height:8px;top:-6px"></div></div>
+            </div>
+            <div class="cake-shadow" style="width:100px;height:10px;bottom:-8px"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="cute-side" aria-hidden="false">
+        <!-- kawaii cat SVG (simple, non-branded) -->
+        <svg class="kawaii" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="kawaii cat">
+          <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffdff0"/></linearGradient></defs>
+          <rect x="12" y="40" rx="28" width="176" height="140" fill="url(#g1)"/>
+          <path d="M36 56 L56 24 L76 56 Z" fill="#ffd7e6"/>
+          <path d="M124 56 L144 24 L164 56 Z" fill="#ffd7e6"/>
+          <circle cx="100" cy="98" r="42" fill="#fff"/>
+          <ellipse cx="84" cy="96" rx="8" ry="12" fill="#3b2a3f"/>
+          <ellipse cx="116" cy="96" rx="8" ry="12" fill="#3b2a3f"/>
+          <circle cx="76" cy="114" r="6" fill="#ffb6d6"/>
+          <circle cx="124" cy="114" r="6" fill="#ffb6d6"/>
+          <path d="M98 106 q6 8 12 0" stroke="#b45a7c" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M100 112 q-6 6 -12 0" stroke="#b45a7c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M100 112 q6 6 12 0" stroke="#b45a7c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g transform="translate(60,60) rotate(-12)">
+            <ellipse cx="0" cy="0" rx="12" ry="8" fill="#ff6fa5"/>
+            <ellipse cx="28" cy="0" rx="12" ry="8" fill="#ff6fa5"/>
+            <circle cx="14" cy="0" r="6" fill="#ffd166"/>
+          </g>
+        </svg>
+
+        <div class="balloons" aria-hidden="true">
+          <div class="emoji" style="font-size:34px">🎈</div>
+          <div class="emoji" style="font-size:34px; animation-delay:.2s">🎂</div>
+          <div class="emoji" style="font-size:34px; animation-delay:.4s">🧁</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floaty" style="right:20px;top:8px">✨</div>
+</div>
+
+<script>
+  // ---------- existing interactivity ----------
+  document.addEventListener('DOMContentLoaded', function(){
+    const envelopeWrap = document.getElementById('envelopeWrap');
+    const flap = document.getElementById('flap');
+    const greetPanel = document.getElementById('greetPanel');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const cake = document.getElementById('cake');
+    const clickCountEl = document.getElementById('clickCount');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiBtn = document.getElementById('confettiBtn');
+    const backBtn = document.getElementById('backBtn');
+    const envelopeCenter = document.getElementById('envelopeCenter');
+
+    let cakeClicks = 0;
+    const requiredClicks = 3;
+
+    function openEnvelope(){
+      flap.classList.add('open');
+      greetPanel.classList.add('show');
+      envelopeWrap.setAttribute('aria-pressed','true');
+      greetPanel.setAttribute('aria-hidden','false');
+      envelopeCenter.classList.add('hidden');
+      runConfetti(40);
+    }
+    function closeEnvelope(){
+      flap.classList.remove('open');
+      greetPanel.classList.remove('show');
+      envelopeWrap.setAttribute('aria-pressed','false');
+      greetPanel.setAttribute('aria-hidden','true');
+      envelopeCenter.classList.remove('hidden');
+    }
+    function revealMessageCard(){
+      page1.classList.add('hidden');
+      page1.setAttribute('aria-hidden','true');
+      page2.classList.remove('hidden');
+      page2.setAttribute('aria-hidden','false');
+      runConfetti(120);
+    }
+
+    envelopeWrap.addEventListener('click', function(e){
+      if(page2.getAttribute('aria-hidden') === 'false') return;
+      if(!greetPanel.classList.contains('show')) openEnvelope();
+    });
+    envelopeWrap.addEventListener('keyup', function(e){
+      if(e.key === 'Enter' || e.key === ' ') {
+        if(!greetPanel.classList.contains('show')) openEnvelope();
+      }
+    });
+
+    if(cake){
+      function cakeTapped(){
+        cakeClicks++;
+        clickCountEl.textContent = `Cake taps: ${Math.min(cakeClicks, requiredClicks)} / ${requiredClicks}`;
+        runConfetti(18);
+        cake.style.transform = 'scale(1.06)';
+        setTimeout(()=> cake.style.transform = '', 180);
+        if(cakeClicks >= requiredClicks){
+          setTimeout(()=> revealMessageCard(), 360);
+        }
+      }
+      cake.addEventListener('click', cakeTapped);
+      cake.addEventListener('keyup', function(e){ if(e.key === 'Enter' || e.key === ' ') cakeTapped(); });
+    }
+
+    if(backBtn){
+      backBtn.addEventListener('click', function(){
+        page2.classList.add('hidden'); page2.setAttribute('aria-hidden','true');
+        page1.classList.remove('hidden'); page1.setAttribute('aria-hidden','false');
+        cakeClicks = 0; clickCountEl.textContent = `Cake taps: 0 / ${requiredClicks}`;
+        setTimeout(()=> closeEnvelope(), 160);
+      });
+    }
+
+    if(confettiBtn) confettiBtn.addEventListener('click', ()=> runConfetti(140));
+
+    // ---------- confetti (existing) ----------
+    function setupConfettiCanvas(){
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      window.addEventListener('resize', ()=> {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      });
+    }
+    setupConfettiCanvas();
+
+    function runConfetti(particleCount=60){
+      const ctx = confettiCanvas.getContext('2d');
+      const w = confettiCanvas.width, h = confettiCanvas.height;
+      const pieces = [];
+      const colors = ['#ff79b0','#ffd166','#9be7ff','#c7b2ff','#ffd6a5','#9fffb6'];
+      for(let i=0;i<particleCount;i++){
+        pieces.push({
+          x: Math.random()*w,
+          y: -20 - Math.random()*200,
+          vx: (Math.random()-0.5)*5,
+          vy: 2 + Math.random()*4,
+          r: 6 + Math.random()*8,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          rot: Math.random()*360,
+          drv: (Math.random()-0.5)*6
+        });
+      }
+      let alive = true;
+      function frame(){
+        ctx.clearRect(0,0,w,h);
+        for(let p of pieces){
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.drv;
+          p.vy += 0.03;
+          ctx.save();
+          ctx.translate(p.x,p.y);
+          ctx.rotate(p.rot*Math.PI/180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*1.6);
+          ctx.restore();
+        }
+        for(let i=pieces.length-1;i>=0;i--){
+          if(pieces[i].y - pieces[i].r > h + 40) pieces.splice(i,1);
+        }
+        if(pieces.length>0 && alive){
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0,0,w,h);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && page2.getAttribute('aria-hidden') === 'false'){
+        if(backBtn) backBtn.click();
+      }
+    });
+
+    setTimeout(()=> runConfetti(30), 800);
+
+    // ---------- emoji rain implementation ----------
+    const emojiRainContainer = document.getElementById('emojiRain');
+    const EMOJIS = ['🎂','🎈','🧁','😊','✨','🎉'];
+    let rainInterval = null;
+
+    function spawnEmojiDrop(){
+      const drop = document.createElement('div');
+      drop.className = 'emoji-drop';
+      const emoji = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+      drop.textContent = emoji;
+
+      // random horizontal position across stage
+      const stageRect = document.querySelector('.stage').getBoundingClientRect();
+      const left = Math.random()*(stageRect.width * 0.95) + stageRect.left + 0.025*stageRect.width;
+      drop.style.left = `${left - stageRect.left}px`;
+
+      // random size
+      const size = 18 + Math.random()*28; // px
+      drop.style.fontSize = `${size}px`;
+
+      // choose animation speed
+      const slow = Math.random() > 0.6;
+      const dur = slow ? (6 + Math.random()*4) : (3 + Math.random()*2); // seconds
+
+      // slight horizontal sway using CSS transform with random rotate
+      drop.style.animation = `${slow ? 'fallSlow' : 'fallFast'} ${dur}s linear forwards`;
+      drop.style.transformOrigin = 'center';
+      // random slight rotation start
+      drop.style.transform = `rotate(${Math.random()*40 - 20}deg)`;
+
+      // add small horizontal drift via transition (we'll nudge it)
+      emojiRainContainer.appendChild(drop);
+
+      // optional gentle X drift
+      const drift = (Math.random()-0.5) * 100; // px total
+      setTimeout(()=> {
+        drop.style.transition = `transform ${dur}s linear`;
+        drop.style.transform = `translateX(${drift}px) rotate(${Math.random()*720 - 360}deg)`;
+      }, 80);
+
+      // cleanup after animation ends
+      setTimeout(()=> {
+        if(drop && drop.parentNode) drop.parentNode.removeChild(drop);
+      }, (dur+0.3)*1000);
+    }
+
+    function startEmojiRain(rateMs = 420){
+      if(rainInterval) clearInterval(rainInterval);
+      rainInterval = setInterval(spawnEmojiDrop, rateMs);
+    }
+    function stopEmojiRain(){
+      if(rainInterval) { clearInterval(rainInterval); rainInterval = null; }
+    }
+
+    // start rain on load
+    startEmojiRain(420);
+
+    // keep rain running across page changes (it covers whole stage)
+    // optionally speed up briefly when envelope opened or confetti runs
+    function boostRain(duration=1200, faster=180){
+      const prev = rainInterval;
+      stopEmojiRain();
+      startEmojiRain(faster);
+      setTimeout(()=> {
+        stopEmojiRain();
+        startEmojiRain(420);
+      }, duration);
+    }
+
+    // boost a bit when envelope opens and when confetti triggers
+    const origOpen = openEnvelope;
+    openEnvelope = function(){ origOpen(); boostRain(1500,200); };
+
+    const origRunConfetti = runConfetti;
+    runConfetti = function(count){ origRunConfetti(count); boostRain(1200,160); };
+
+  }); // DOMContentLoaded end
+</script>
+</body>
+</html>
